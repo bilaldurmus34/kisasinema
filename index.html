@@ -59,14 +59,15 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
     <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
   </div>
 </div></div>
+
 <script>
 const VOICES={F:"21m00Tcm4TlvDq8ikWAM",M:"pNInz6obpgDQGcFmaJgB"};
 let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="",saved=JSON.parse(localStorage.getItem("dw_lib")||"[]");
 const imgs=["https://unsplash.com","https://unsplash.com","https://unsplash.com","https://unsplash.com"];
 
 function renderLib(){
-  list.innerHTML=`<div class="card" style="background-image:url('${imgs[1]}')" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#aaa">Demo</span></div>`+
-  saved.map((item,i)=>`<div class="card" style="background-image:url('${imgs[i%imgs.length]}')" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#aaa">Bölüm ${item.ep}</span></div>`).join("");
+  list.innerHTML=`<div class="card" style="background-image:url('${imgs.at(1)}')" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#aaa">Demo</span></div>`+
+  saved.map((item,i)=>`<div class="card" style="background-image:url('${imgs.at(i%imgs.length)}')" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#aaa">Bölüm ${item.ep}</span></div>`).join("");
 }
 renderLib();
 
@@ -91,7 +92,8 @@ function demo(){
 
 function openSaved(i){
   if(!activeEKey){const pVal=prompt("Seslendirme için Kasa PIN kodunu gir:");if(pVal)activeEKey=unlockKey("v_e",pVal);}
-  topic=saved[i].title;epNum=saved[i].ep;sc=saved[i].scenes;idx=0;p.style.display='flex';play();
+  const item=saved.at(i);
+  topic=item.title;epNum=item.ep;sc=item.scenes;idx=0;p.style.display='flex';play();
 }
 
 async function gen(isNext=false){
@@ -110,7 +112,8 @@ async function gen(isNext=false){
     });
     const d=await r.json();
     if(d.error)throw new Error(d.error.message);
-    sc=JSON.parse(d.candidates.content.parts.text.replace(/```json|```/g,"").trim());
+    const raw=d.candidates.at(0).content.parts.at(0).text;
+    sc=JSON.parse(raw.replace(/```json|```/g,"").trim());
     saved.unshift({title:topic.slice(0,22),ep:epNum,scenes:sc});
     localStorage.setItem("dw_lib",JSON.stringify(saved.slice(0,20)));
     renderLib();
@@ -119,8 +122,8 @@ async function gen(isNext=false){
 }
 
 async function play(){
-  const s=sc[idx];if(!s)return;
-  vf.style.backgroundImage=`url('${imgs[(idx+epNum)%imgs.length]}')`;
+  const s=sc.at(idx);if(!s)return;
+  vf.style.backgroundImage=`url('${imgs.at((idx+epNum)%imgs.length)}')`;
   sb.innerText=s[sl.value]||s.tr;ep.innerText=`Bölüm ${epNum}/50 • Sahne ${idx+1}/${sc.length}`;
   if(aud)aud.pause();
   if(!activeEKey)return;
