@@ -4,64 +4,117 @@
 <title>DRAMAWAVE AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b0b0f;color:#fff}
-header{display:flex;justify-content:space-between;padding:15px;background:#000}
-.btn{background:#e50914;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#000}
+.btn{background:#e50914;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-s{background:#222;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:8px;cursor:pointer}
 .hero{padding:40px 20px;background:linear-gradient(to top,#0b0b0f,transparent),url('https://unsplash.com') center/cover}
-.row{display:flex;gap:10px;padding:15px;overflow-x:auto}.card{min-width:130px;height:200px;background:#1a1a24;border-radius:10px;padding:10px;display:flex;align-items:flex-end;cursor:pointer;background-size:cover}
+.row{display:flex;gap:10px;padding:15px;overflow-x:auto}
+.card{min-width:135px;height:200px;background:#1a1a24;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;position:relative}
 .modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;justify-content:center;align-items:center;padding:15px}
-.box{background:#16161d;padding:20px;border-radius:12px;width:100%;max-width:400px}
-textarea,select{width:100%;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
-.vframe{width:100%;max-width:380px;height:95vh;background:#111;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;overflow:hidden;background-size:cover;background-position:center}
-.sub{background:rgba(0,0,0,.75);padding:12px;margin:15px;border-radius:8px;text-align:center}
+.box{background:#16161d;padding:18px;border-radius:12px;width:100%;max-width:380px;border:1px solid #2a2a35}
+input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
+.vframe{width:100%;max-width:380px;height:95vh;background:#111;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;overflow:hidden;background-size:cover;background-position:center}
+.sub{background:rgba(0,0,0,.8);padding:12px;margin:14px;border-radius:8px;text-align:center;font-size:15px}
 </style></head>
 <body>
-<header><b style="color:#e50914;font-size:20px">DRAMAWAVE AI</b><button class="btn" onclick="m.style.display='flex'">+ AI Dizi Üret</button></header>
-<div class="hero"><h2>Gecenin Varisi</h2><p style="margin:8px 0;color:#ccc">50 Bölüm • TR / EN Dublaj</p><button class="btn" onclick="demo()">▶ İzle</button></div>
+<header>
+  <b style="color:#e50914;font-size:19px">DRAMAWAVE AI</b>
+  <div style="display:flex;gap:6px">
+    <button class="btn-s" onclick="km.style.display='flex'">🔒 Kasa</button>
+    <button class="btn" onclick="m.style.display='flex'">+ AI Dizi</button>
+  </div>
+</header>
+<div class="hero"><h2>Gecenin Varisi</h2><p style="margin:6px 0;color:#ccc;font-size:13px">50 Bölüm • TR / EN / ES / DE / AR</p><button class="btn" onclick="demo()">▶ İzle</button></div>
 <div class="row" id="list"><div class="card" style="background-image:url('https://unsplash.com')" onclick="demo()"><b>Yasak Sözleşme</b></div></div>
 
+<div class="modal" id="km"><div class="box">
+  <h3 style="margin-bottom:10px">🔐 Şifreli API Kasası</h3>
+  <input id="gk" type="password" placeholder="Yeni Gemini Key (AQ... veya AIza...)">
+  <input id="ek" type="password" placeholder="Yeni ElevenLabs Key (sk_...)">
+  <input id="pin" type="password" maxlength="6" placeholder="Kasa PIN Şifren (Örn: 1234)">
+  <button class="btn" style="width:100%" onclick="lockKeys()">Şifrele ve Kilitle</button>
+  <button onclick="km.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Kapat</button>
+</div></div>
+
 <div class="modal" id="m"><div class="box">
-<textarea id="pr" rows="4" placeholder="Film/Dizi konusunu yaz..."></textarea>
-<button class="btn" style="width:100%" onclick="gen()">✨ Üret ve Oynat</button>
-<p id="ld" style="display:none;color:#a855f7;margin-top:8px">Hazırlanıyor...</p>
-<button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Kapat</button>
+  <h3 style="margin-bottom:10px">🎬 Konuyu Yaz, AI Çeksin</h3>
+  <textarea id="pr" rows="3" placeholder="Hikaye konusunu yaz..."></textarea>
+  <input id="upin" type="password" maxlength="6" placeholder="Kasa PIN Şifreni Gir">
+  <button class="btn" style="width:100%" onclick="gen()">✨ Şifreyi Çöz ve Üret</button>
+  <p id="ld" style="display:none;color:#a855f7;margin-top:8px;text-align:center">Üretiliyor...</p>
+  <button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Vazgeç</button>
 </div></div>
 
 <div class="player" id="p"><div class="vframe" id="vf">
-<div style="display:flex;justify-content:space-between;padding:10px;background:rgba(0,0,0,.6)">
-<button onclick="p.style.display='none';if(aud)aud.pause()" style="color:#fff;background:#333;border:0;padding:6px 12px;border-radius:6px">✕</button>
-<select id="al" onchange="play()" style="width:auto;margin:0"><option value="tr">Ses: TR</option><option value="en">Ses: EN</option></select>
-<select id="sl" onchange="play()" style="width:auto;margin:0"><option value="tr">Yazı: TR</option><option value="en">Yazı: EN</option></select>
-</div>
-<div class="sub" id="sb">...</div>
-<div style="padding:10px;background:#000;display:flex;justify-content:space-between"><span id="ep">1/3</span><button class="btn" onclick="idx=(idx+1)%sc.length;play()">Sonraki ⏭</button></div>
+  <div style="display:flex;justify-content:space-between;gap:5px;padding:10px;background:rgba(0,0,0,.7)">
+    <button onclick="p.style.display='none';if(aud)aud.pause()" style="color:#fff;background:#333;border:0;padding:6px 12px;border-radius:6px">✕</button>
+    <select id="al" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
+    <select id="sl" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">💬 TR</option><option value="en">💬 EN</option><option value="es">💬 ES</option><option value="de">💬 DE</option><option value="ar">💬 AR</option></select>
+  </div>
+  <div class="sub" id="sb">...</div>
+  <div style="padding:10px;background:#000;display:flex;justify-content:space-between;align-items:center">
+    <span id="ep" style="font-size:12px">Bölüm 1/50</span>
+    <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
+  </div>
 </div></div>
-
 <script>
-const GEMINI_KEY="AQ.Ab8RN6KcKMG8yHp5d57HTdomfWLQjqdCkx8DlQNOIUHmlNGqng";
-const ELEVEN_KEY="sk_246cd9ce367b1c92f508d0d441739bc0348c78fb75ec5a79";
 const VOICE_ID="21m00Tcm4TlvDq8ikWAM";
-let sc=[],idx=0,aud=null;
+let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="";
 const imgs=["https://unsplash.com","https://unsplash.com","https://unsplash.com"];
 
-function demo(){sc=[{tr:"Bu yağmurlu gecede karşıma çıkman tesadüf olamaz!",en:"Meeting you on this rainy night is no coincidence!"},{tr:"Bana yalan söylemeyi bırak!",en:"Stop lying to me!"}];idx=0;p.style.display='flex';play();}
+// XOR + Base64 Şifreleme ve Çözme
+function xorCrypt(str,pin){return Array.from(str).map((c,i)=>String.fromCharCode(c.charCodeAt(0)^pin.charCodeAt(i%pin.length))).join("");}
+function lockKeys(){
+  if(!gk.value||!ek.value||!pin.value)return alert("Tüm alanları ve PIN kodunu doldur!");
+  localStorage.setItem("v_g",btoa(xorCrypt(gk.value.trim(),pin.value)));
+  localStorage.setItem("v_e",btoa(xorCrypt(ek.value.trim(),pin.value)));
+  gk.value="";ek.value="";pin.value="";km.style.display="none";alert("Anahtarlar PIN ile şifrelenip kilitlendi!");
+}
+function unlockKey(item,p){try{return xorCrypt(atob(localStorage.getItem(item)),p);}catch(e){return "";}}
 
-async function gen(){
-if(!pr.value)return;ld.style.display='block';
-try{
-const r=await fetch(`https://googleapis.com{GEMINI_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`3 dramatik dizi repliği üret. Sadece JSON dizi döndür: [{"tr":"...","en":"..."}]. Konu: ${pr.value}`}]}]})});
-const d=await r.json();
-sc=JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g,""));
-list.innerHTML+=`<div class="card" style="background-image:url('${imgs[0]}')" onclick="idx=0;p.style.display='flex';play()"><b>${pr.value.slice(0,18)}</b></div>`;
-ld.style.display='none';m.style.display='none';idx=0;p.style.display='flex';play();
-}catch(e){ld.style.display='none';alert("API Anahtarını Kontrol Et: "+e.message);}
+function demo(){
+  topic="Gecenin Varisi";epNum=1;
+  sc=[{tr:"Bu yağmurlu gecede karşıma çıkman tesadüf olamaz!",en:"Meeting you on this rainy night is no coincidence!",es:"¡Encontrarte en esta noche lluviosa no es coincidencia!",de:"Dich in dieser Regennacht zu treffen ist kein Zufall!",ar:"لقاؤك في هذه الليلة الممطرة ليس صدفة!"}];
+  idx=0;p.style.display='flex';play();
+}
+
+async function gen(isNext=false){
+  const pVal=upin.value;
+  const gKey=unlockKey("v_g",pVal);
+  activeEKey=unlockKey("v_e",pVal);
+  if(!gKey)return alert("Önce 🔒 Kasa'dan anahtarlarını kilitle veya doğru PIN gir!");
+  if(!isNext){topic=pr.value.trim();epNum=1;}
+  if(!topic)return;
+  ld.style.display='block';
+  const prompt=`50 bölümlük mikro-dizinin ${epNum}. bölümü için 3 dramatik replik yaz. Konu: ${topic}. Sadece JSON dizisi döndür: [{"tr":"...","en":"...","es":"...","de":"...","ar":"..."}]`;
+  try{
+    const r=await fetch("https://googleapis.com",{
+      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":gKey},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    });
+    const d=await r.json();
+    if(d.error)throw new Error(d.error.message);
+    sc=JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g,"").trim());
+    if(!isNext)list.innerHTML=`<div class="card" style="background-image:url('${imgs[0]}')" onclick="idx=0;p.style.display='flex';play()"><b>${topic.slice(0,18)}</b></div>`+list.innerHTML;
+    ld.style.display='none';m.style.display='none';idx=0;p.style.display='flex';play();
+  }catch(e){ld.style.display='none';alert("Hata (PIN veya API kontrol et): "+e.message);}
 }
 
 async function play(){
-const s=sc[idx];if(!s)return;
-vf.style.backgroundImage=`url('${imgs[idx%imgs.length]}')`;
-sb.innerText=s[sl.value];ep.innerText=`${idx+1}/${sc.length}`;
-if(aud)aud.pause();
-const r=await fetch(`https://elevenlabs.io{VOICE_ID}`,{method:"POST",headers:{"xi-api-key":ELEVEN_KEY,"Content-Type":"application/json"},body:JSON.stringify({text:s[al.value],model_id:"eleven_multilingual_v2"})});
-if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();}
+  const s=sc[idx];if(!s)return;
+  vf.style.backgroundImage=`url('${imgs[(idx+epNum)%imgs.length]}')`;
+  sb.innerText=s[sl.value]||s.tr;ep.innerText=`Bölüm ${epNum}/50 • Sahne ${idx+1}/${sc.length}`;
+  if(aud)aud.pause();
+  if(!activeEKey)return;
+  try{
+    const r=await fetch(`https://elevenlabs.io{VOICE_ID}`,{method:"POST",headers:{"xi-api-key":activeEKey,"Content-Type":"application/json"},body:JSON.stringify({text:s[al.value]||s.tr,model_id:"eleven_multilingual_v2"})});
+    if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();}
+  }catch(e){}
+}
+
+function nextEp(){
+  if(idx<sc.length-1){idx++;play();}
+  else if(epNum<50){epNum++;gen(true);}
+  else{alert("50. Bölüm Finali Tamamlandı!");p.style.display='none';}
 }
 </script></body></html>
