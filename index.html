@@ -3,130 +3,127 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DRAMAWAVE AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b0b0f;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#000}
-.btn{background:#e50914;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
-.btn-s{background:#222;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:8px;cursor:pointer}
-.hero{padding:45px 20px;background:radial-gradient(circle at top right,#5e0b15,#180c2e 55%,#0b0b0f 95%);border-bottom:1px solid #222}
-.row{display:flex;gap:12px;padding:15px;overflow-x:auto}
-.card{min-width:140px;height:210px;border:1px solid #2e2e3e;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden}
-.modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;justify-content:center;align-items:center;padding:15px}
-.box{background:#16161d;padding:18px;border-radius:12px;width:100%;max-width:380px;border:1px solid #2a2a35}
-input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
-.vframe{width:100%;max-width:380px;height:95vh;background:#000;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;overflow:hidden;border:1px solid #333;animation:pulseBg 6s infinite alternate}
-@keyframes pulseBg{0%{filter:brightness(0.9) saturate(1.1)}100%{filter:brightness(1.25) saturate(1.4)}}
-.sub{position:relative;z-index:5;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);padding:14px;margin:16px;border-radius:10px;text-align:center;font-size:15px;line-height:1.45;border:1px solid rgba(255,255,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#09090d;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(to bottom,#000,transparent);position:fixed;width:100%;top:0;z-index:20}
+.btn{background:#e50914;color:#fff;border:0;padding:9px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-s{background:rgba(255,255,255,.15);color:#fff;border:0;padding:9px 12px;border-radius:20px;cursor:pointer;backdrop-filter:blur(5px)}
+.hero{height:58vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.65}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#09090d 10%,transparent 80%);z-index:1}
+.hero-c{position:relative;z-index:2}
+.row{display:flex;gap:12px;padding:16px;overflow-x:auto}
+.card{min-width:145px;height:230px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:#15151e;flex-shrink:0}
+.card video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.card-t{position:absolute;bottom:0;inset-x:0;padding:10px;background:linear-gradient(to top,#000,transparent);font-size:13px;font-weight:bold}
+.modal,.player{display:none;position:fixed;inset:0;background:#000;z-index:99;justify-content:center;align-items:center}
+.box{background:#16161d;padding:20px;border-radius:14px;width:90%;max-width:380px}
+input,textarea,select{width:100%;background:#0a0a0f;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
+.vframe{width:100%;max-width:410px;height:100vh;position:relative;background:#000;overflow:hidden}
+.vframe video{width:100%;height:100%;object-fit:cover}
+.top-bar{position:absolute;top:0;inset-x:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
+.sub-line{position:absolute;bottom:75px;inset-x:16px;z-index:10;text-align:center;font-size:14px;text-shadow:0 2px 6px #000,0 0 10px #000;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
+.bot-bar{position:absolute;bottom:0;inset-x:0;z-index:10;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.95),transparent);display:flex;justify-content:space-between;align-items:center}
 </style></head>
 <body>
 <header>
-  <b style="color:#e50914;font-size:19px">DRAMAWAVE AI</b>
-  <div style="display:flex;gap:6px">
-    <button class="btn-s" onclick="km.style.display='flex'">🔒 Ses Kasası</button>
-    <button class="btn" onclick="m.style.display='flex'">+ AI Dizi</button>
+  <b style="color:#e50914;font-size:20px;letter-spacing:1px">DRAMAWAVE</b>
+  <div style="display:flex;gap:8px">
+    <button class="btn-s" onclick="km.style.display='flex'">🔒</button>
+    <button class="btn" onclick="m.style.display='flex'">+ Film Yap</button>
   </div>
 </header>
-<div class="hero"><h2>Gecenin Varisi</h2><p style="margin:6px 0;color:#ccc;font-size:13px">50 Bölüm • Kadın/Erkek Dublaj • 5 Dil</p><button class="btn" onclick="demo()">▶ İzle</button></div>
+
+<div class="hero">
+  <video autoplay muted loop playsinline src="https://mixkit.co"></video>
+  <div class="hero-c">
+    <span style="background:#e50914;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold">ORİJİNAL DİZİ</span>
+    <h1 style="margin:6px 0;font-size:28px">Gecenin Varisi</h1>
+    <p style="color:#ccc;font-size:13px;margin-bottom:12px">50 Bölüm • Türkçe & İngilizce Dublaj</p>
+    <button class="btn" onclick="openMovie('Gecenin Varisi',0)">▶ Hemen İzle</button>
+  </div>
+</div>
+
 <div class="row" id="list"></div>
 
 <div class="modal" id="km"><div class="box">
-  <h3 style="margin-bottom:10px">🔐 ElevenLabs Ses Kasası</h3>
-  <input id="ek" type="password" placeholder="Yeni ElevenLabs API Key (sk_...)">
-  <input id="pin" type="password" maxlength="6" placeholder="PIN Belirle (Örn: 1234)">
-  <button class="btn" style="width:100%" onclick="lockKeys()">Şifrele ve Aç</button>
+  <h3 style="margin-bottom:10px">Ses API Ayarı</h3>
+  <input id="ek" type="password" placeholder="ElevenLabs Key (sk_...)">
+  <button class="btn" style="width:100%" onclick="localStorage.setItem('ek',ek.value.trim());km.style.display='none'">Kaydet</button>
   <button onclick="km.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Kapat</button>
 </div></div>
 
 <div class="modal" id="m"><div class="box">
-  <h3 style="margin-bottom:10px">🎬 Konuyu Yaz, AI Çeksin</h3>
-  <textarea id="pr" rows="3" placeholder="Örn: Thor gibi şimşek tanrısının savaşı..."></textarea>
-  <input id="upin" type="password" maxlength="6" placeholder="Ses Kasası PIN (Opsiyonel)">
-  <button class="btn" style="width:100%" onclick="gen()">✨ Filmi Oluştur ve Oynat</button>
+  <h3 style="margin-bottom:10px">🎬 Film Konusunu Yaz</h3>
+  <textarea id="pr" rows="3" placeholder="Örn: Aslan Kral Geri Döndü, Karanlık İntikam..."></textarea>
+  <button class="btn" style="width:100%" onclick="createMovie()">▶ Filmi Başlat</button>
   <button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Vazgeç</button>
 </div></div>
 
-<div class="player" id="p"><div class="vframe" id="vf">
-  <div style="position:relative;z-index:5;display:flex;justify-content:space-between;gap:5px;padding:10px;background:rgba(0,0,0,.65)">
-    <button onclick="p.style.display='none';if(aud)aud.pause()" style="color:#fff;background:#333;border:0;padding:6px 12px;border-radius:6px">✕</button>
-    <select id="al" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
-    <select id="sl" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">💬 TR</option><option value="en">💬 EN</option><option value="es">💬 ES</option><option value="de">💬 DE</option><option value="ar">💬 AR</option></select>
+<div class="player" id="p"><div class="vframe">
+  <video id="vid" playsinline autoplay loop></video>
+  <div class="top-bar">
+    <button onclick="closeP()" style="color:#fff;background:rgba(0,0,0,.6);border:0;padding:7px 13px;border-radius:20px">✕</button>
+    <div style="display:flex;gap:6px">
+      <select id="al" onchange="playScene()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="tr">🔊 TR Dublaj</option><option value="en">🔊 EN Dublaj</option><option value="es">🔊 ES Dublaj</option></select>
+      <select id="sl" onchange="playScene()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="off">Altyazı: Kapalı</option><option value="tr">💬 TR Yazı</option><option value="en">💬 EN Yazı</option></select>
+    </div>
   </div>
-  <div class="sub" id="sb">...</div>
-  <div style="position:relative;z-index:5;padding:10px;background:rgba(0,0,0,.85);display:flex;justify-content:space-between;align-items:center">
-    <span id="ep" style="font-size:12px">Bölüm 1/50</span>
-    <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
+  <div class="sub-line" id="sb" style="display:none"></div>
+  <div class="bot-bar">
+    <span id="ep" style="font-size:13px;font-weight:bold">Bölüm 1 / 50</span>
+    <button class="btn" onclick="nextEp()">Sonraki Bölüm ⏭</button>
   </div>
 </div></div>
 
 <script>
-const VOICES={F:"21m00Tcm4TlvDq8ikWAM",M:"pNInz6obpgDQGcFmaJgB"};
-const bgs=[
-  "radial-gradient(circle at 30% 20%, #7a1126, #1f0c38 60%, #09090d)",
-  "radial-gradient(circle at 70% 30%, #0f4c81, #1b1138 60%, #09090d)",
-  "radial-gradient(circle at 50% 20%, #5c164e, #161b33 60%, #09090d)",
-  "radial-gradient(circle at 20% 40%, #78350f, #1f0e24 60%, #09090d)"
+const vids=[
+  "https://mixkit.co",
+  "https://mixkit.co",
+  "https://mixkit.co",
+  "https://mixkit.co"
 ];
-let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="",saved=JSON.parse(localStorage.getItem("dw_lib")||"[]");
+let movies=JSON.parse(localStorage.getItem("dw_vids")||"[]"),curM=null,epNum=1,aud=null;
 
-function renderLib(){
-  list.innerHTML=`<div class="card" style="background:${bgs.at(0)}" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#ccc">50 Bölüm • Demo</span></div>`+
-  saved.map((item,i)=>`<div class="card" style="background:${bgs.at((i+1)%bgs.length)}" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#ccc">Bölüm ${item.ep}</span></div>`).join("");
+function render(){
+  const defaults=[{title:"Yasak Sözleşme",v:1},{title:"Karanlık İntikam",v:2},{title:"Patronun Sırrı",v:3}];
+  const all=[...movies,...defaults];
+  list.innerHTML=all.map((x,i)=>`<div class="card" onclick="openMovie('${x.title}',${x.v||i})"><video muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" src="${vids[(x.v||i)%vids.length]}"></video><div class="card-t">${x.title}</div></div>`).join("");
 }
-renderLib();
+render();
 
-function xorCrypt(str,p){return Array.from(str).map((c,i)=>String.fromCharCode(c.charCodeAt(0)^p.charCodeAt(i%p.length))).join("");}
-function lockKeys(){
-  if(!ek.value||!pin.value)return alert("ElevenLabs anahtarını ve PIN kodunu gir!");
-  activeEKey=ek.value.trim();
-  localStorage.setItem("v_e",btoa(xorCrypt(activeEKey,pin.value)));
-  ek.value="";pin.value="";km.style.display="none";alert("Ses anahtarı kilitlendi!");
-}
-function unlockKey(item,p){try{return xorCrypt(atob(localStorage.getItem(item)),p);}catch(e){return "";}}
-
-function demo(){
-  topic="Gecenin Varisi";epNum=1;
-  sc=[
-    {g:"F",tr:"Bu yağmurlu gecede karşıma çıkman tesadüf olamaz!",en:"Meeting you on this rainy night is no coincidence!",es:"¡Encontrarte en esta noche lluviosa no es coincidencia!",de:"Dich in dieser Regennacht zu treffen ist kein Zufall!",ar:"لقاؤك في هذه الليلة الممطرة ليس صدفة!"},
-    {g:"M",tr:"Bana yalan söylemeyi bırak! Gerçekleri artık biliyorum.",en:"Stop lying to me! I know the truth now.",es:"¡Deja de mentirme! Ahora sé la verdad.",de:"Hör auf mich anzulügen! Ich kenne jetzt die Wahrheit.",ar:"توقف عن الكذب علي! أنا أعرف الحقيقة الآن."}
-  ];
-  idx=0;p.style.display='flex';play();
+function createMovie(){
+  const t=pr.value.trim();if(!t)return;
+  const vIdx=Math.floor(Math.random()*vids.length);
+  movies.unshift({title:t.slice(0,22),v:vIdx});
+  localStorage.setItem("dw_vids",JSON.stringify(movies.slice(0,15)));
+  render();m.style.display='none';pr.value="";openMovie(t,vIdx);
 }
 
-function openSaved(i){const item=saved.at(i);topic=item.title;epNum=item.ep;sc=item.scenes;idx=0;p.style.display='flex';play();}
+function openMovie(title,vIdx){curM={title,v:vIdx};epNum=1;p.style.display='flex';playScene();}
+function closeP(){p.style.display='none';vid.pause();if(aud)aud.pause();speechSynthesis.cancel();}
 
-function gen(isNext=false){
-  if(upin.value)activeEKey=unlockKey("v_e",upin.value);
-  if(!isNext){topic=pr.value.trim();epNum=1;}
-  if(!topic)return alert("Konu yaz!");
-  sc=[
-    {g:"M",tr:`${topic}: Fırtına yaklaşıyor, artık hiçbir güç beni durduramaz!`,en:`${topic}: The storm is coming, no power can stop me now!`,es:`${topic}: ¡La tormenta se acerca, nada puede detenerme!`,de:`${topic}: Der Sturm kommt, niemand kann mich aufhalten!`,ar:`${topic}: العاصفة تقترب، لا شيء يمكنه إيقافي الآن!`},
-    {g:"F",tr:`Bu savaşta yalnız değilsin, sonuna kadar yanındayım!`,en:`You are not alone in this battle, I am with you till the end!`,es:`¡No estás solo en esta batalla, estoy contigo hasta el final!`,de:`Du bist in diesem Kampf nicht allein, ich bin bei dir!`,ar:`لست وحدك في هذه المعركة، أنا معك حتى النهاية!`},
-    {g:"M",tr:`Bölüm ${epNum} sırları açığa çıkıyor... Asıl hesaplaşma şimdi başlıyor!`,en:`Episode ${epNum} secrets revealed... The real showdown begins now!`,es:`¡Los secretos del episodio ${epNum} se revelan ahora!`,de:`Geheimnisse von Folge ${epNum} enthüllt... Jetzt geht es los!`,ar:`أسرار الحلقة ${epNum} تنكشف... المواجهة الحقيقية تبدأ الآن!`}
-  ];
-  if(!isNext){
-    saved.unshift({title:topic.slice(0,22),ep:epNum,scenes:sc});
-    localStorage.setItem("dw_lib",JSON.stringify(saved.slice(0,15)));
-    renderLib();
+async function playScene(){
+  vid.src=vids[(curM.v+epNum)%vids.length];vid.play();
+  ep.innerText=`${curM.title} • Bölüm ${epNum}/50`;
+  const lines={
+    tr:`${curM.title}, bölüm ${epNum}. Artık hiçbir şey eskisi gibi olmayacak, gerçekler ortaya çıkıyor.`,
+    en:`${curM.title}, episode ${epNum}. Nothing will ever be the same again, the truth is coming out.`,
+    es:`${curM.title}, episodio ${epNum}. Nada volverá a ser igual, la verdad sale a la luz.`
+  };
+  if(sl.value==="off"){sb.style.display="none";}else{sb.style.display="block";sb.innerText=lines[sl.value];}
+  if(aud)aud.pause();speechSynthesis.cancel();
+
+  const eKey=localStorage.getItem("ek");
+  if(eKey){
+    try{
+      const r=await fetch("https://elevenlabs.io",{method:"POST",headers:{"xi-api-key":eKey,"Content-Type":"application/json"},body:JSON.stringify({text:lines[al.value],model_id:"eleven_multilingual_v2"})});
+      if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();return;}
+    }catch(e){}
   }
-  m.style.display='none';idx=0;p.style.display='flex';play();
+  const u=new SpeechSynthesisUtterance(lines[al.value]);
+  u.lang=al.value==="tr"?"tr-TR":al.value==="en"?"en-US":"es-ES";
+  speechSynthesis.speak(u);
 }
 
-async function play(){
-  const s=sc.at(idx);if(!s)return;
-  vf.style.background=bgs.at((idx+epNum)%bgs.length);
-  sb.innerText=s[sl.value]||s.tr;ep.innerText=`Bölüm ${epNum}/50 • Sahne ${idx+1}/${sc.length}`;
-  if(aud)aud.pause();
-  if(!activeEKey)return;
-  const vId=VOICES[s.g]||VOICES.F;
-  try{
-    const r=await fetch(`https://elevenlabs.io{vId}`,{method:"POST",headers:{"xi-api-key":activeEKey,"Content-Type":"application/json"},body:JSON.stringify({text:s[al.value]||s.tr,model_id:"eleven_multilingual_v2"})});
-    if(!r.ok){const err=await r.json();alert("ElevenLabs Hatası: "+(err.detail?.message||r.status));return;}
-    aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();
-  }catch(e){alert("ElevenLabs Bağlantı Hatası: "+e.message);}
-}
-
-function nextEp(){
-  if(idx<sc.length-1){idx++;play();}
-  else if(epNum<50){epNum++;gen(true);}
-  else{alert("50. Bölüm Finali Tamamlandı!");p.style.display='none';}
-}
+function nextEp(){if(epNum<50){epNum++;playScene();}else closeP();}
 </script></body></html>
