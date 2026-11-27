@@ -6,124 +6,162 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#09090d;color:#fff}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(to bottom,#000,transparent);position:fixed;width:100%;top:0;z-index:20}
 .btn{background:#e50914;color:#fff;border:0;padding:9px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
-.btn-s{background:rgba(255,255,255,.15);color:#fff;border:0;padding:9px 12px;border-radius:20px;cursor:pointer;backdrop-filter:blur(5px)}
-.hero{height:58vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.65}
+.btn-s{background:rgba(255,255,255,.15);color:#fff;border:0;padding:9px 12px;border-radius:20px;cursor:pointer}
+.hero{height:55vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.75}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#09090d 10%,transparent 80%);z-index:1}
 .hero-c{position:relative;z-index:2}
 .row{display:flex;gap:12px;padding:16px;overflow-x:auto}
-.card{min-width:145px;height:230px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:#15151e;flex-shrink:0}
-.card video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.card{min-width:140px;height:220px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:#15151e;flex-shrink:0}
+.card video{width:100%;height:100%;object-fit:cover;opacity:.9}
 .card-t{position:absolute;bottom:0;inset-x:0;padding:10px;background:linear-gradient(to top,#000,transparent);font-size:13px;font-weight:bold}
-.modal,.player{display:none;position:fixed;inset:0;background:#000;z-index:99;justify-content:center;align-items:center}
-.box{background:#16161d;padding:20px;border-radius:14px;width:90%;max-width:380px}
+.modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;justify-content:center;align-items:center}
+.box{background:#16161d;padding:20px;border-radius:14px;width:92%;max-width:390px;border:1px solid #2b2b38}
 input,textarea,select{width:100%;background:#0a0a0f;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
 .vframe{width:100%;max-width:410px;height:100vh;position:relative;background:#000;overflow:hidden}
 .vframe video{width:100%;height:100%;object-fit:cover}
 .top-bar{position:absolute;top:0;inset-x:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
-.sub-line{position:absolute;bottom:75px;inset-x:16px;z-index:10;text-align:center;font-size:14px;text-shadow:0 2px 6px #000,0 0 10px #000;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
+.sub-line{position:absolute;bottom:75px;inset-x:16px;z-index:10;text-align:center;font-size:14px;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:8px}
 .bot-bar{position:absolute;bottom:0;inset-x:0;z-index:10;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.95),transparent);display:flex;justify-content:space-between;align-items:center}
 </style></head>
 <body>
 <header>
-  <b style="color:#e50914;font-size:20px;letter-spacing:1px">DRAMAWAVE</b>
+  <b style="color:#e50914;font-size:20px">DRAMAWAVE AI</b>
   <div style="display:flex;gap:8px">
-    <button class="btn-s" onclick="km.style.display='flex'">🔒</button>
-    <button class="btn" onclick="m.style.display='flex'">+ Film Yap</button>
+    <button class="btn-s" onclick="openKeys()">🔒 API</button>
+    <button class="btn" onclick="m.style.display='flex'">+ Film Çek</button>
   </div>
 </header>
 
 <div class="hero">
-  <video autoplay muted loop playsinline src="https://mixkit.co"></video>
+  <video autoplay muted loop playsinline src="https://googleapis.com"></video>
   <div class="hero-c">
-    <span style="background:#e50914;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold">ORİJİNAL DİZİ</span>
-    <h1 style="margin:6px 0;font-size:28px">Gecenin Varisi</h1>
-    <p style="color:#ccc;font-size:13px;margin-bottom:12px">50 Bölüm • Türkçe & İngilizce Dublaj</p>
-    <button class="btn" onclick="openMovie('Gecenin Varisi',0)">▶ Hemen İzle</button>
+    <span style="background:#e50914;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold">KLING • RUNWAY • LUMA • HAILUO</span>
+    <h1 style="margin:6px 0;font-size:26px">Gecenin Varisi</h1>
+    <button class="btn" onclick="openMovie('Gecenin Varisi','https://googleapis.com')">▶ İzle</button>
   </div>
 </div>
 
 <div class="row" id="list"></div>
 
 <div class="modal" id="km"><div class="box">
-  <h3 style="margin-bottom:10px">Ses API Ayarı</h3>
-  <input id="ek" type="password" placeholder="ElevenLabs Key (sk_...)">
-  <button class="btn" style="width:100%" onclick="localStorage.setItem('ek',ek.value.trim());km.style.display='none'">Kaydet</button>
+  <h3 style="margin-bottom:10px">🔐 API Kasası</h3>
+  <input id="fk" type="password" placeholder="Fal.ai Video Key (Kling/Runway/Luma/Hailuo)">
+  <input id="ek" type="password" placeholder="ElevenLabs Ses Key (sk_...)">
+  <button class="btn" style="width:100%" onclick="saveKeys()">Kaydet</button>
   <button onclick="km.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Kapat</button>
 </div></div>
 
 <div class="modal" id="m"><div class="box">
-  <h3 style="margin-bottom:10px">🎬 Film Konusunu Yaz</h3>
-  <textarea id="pr" rows="3" placeholder="Örn: Aslan Kral Geri Döndü, Karanlık İntikam..."></textarea>
-  <button class="btn" style="width:100%" onclick="createMovie()">▶ Filmi Başlat</button>
+  <h3 style="margin-bottom:10px">🎬 AI Film Stüdyosu</h3>
+  <textarea id="pr" rows="3" placeholder="Sahneyi anlat..."></textarea>
+  <select id="eng">
+    <option value="fal-ai/kling-video/v1.6/standard/text-to-video">🎥 Kling AI v1.6</option>
+    <option value="fal-ai/minimax-video">🎥 Hailuo AI (MiniMax)</option>
+    <option value="fal-ai/luma-dream-machine">🎥 Luma Dream Machine</option>
+    <option value="fal-ai/runway-gen3/turbo/image-to-video">🎥 Runway Gen-3</option>
+  </select>
+  <button class="btn" style="width:100%" onclick="generateRealVideo()">✨ Video Üret ve Oynat</button>
+  <p id="ld" style="display:none;color:#a855f7;margin-top:10px;text-align:center;font-size:13px">AI video işleniyor...</p>
   <button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Vazgeç</button>
 </div></div>
 
 <div class="player" id="p"><div class="vframe">
-  <video id="vid" playsinline autoplay loop></video>
+  <video id="vid" playsinline autoplay loop muted></video>
   <div class="top-bar">
     <button onclick="closeP()" style="color:#fff;background:rgba(0,0,0,.6);border:0;padding:7px 13px;border-radius:20px">✕</button>
     <div style="display:flex;gap:6px">
-      <select id="al" onchange="playScene()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="tr">🔊 TR Dublaj</option><option value="en">🔊 EN Dublaj</option><option value="es">🔊 ES Dublaj</option></select>
-      <select id="sl" onchange="playScene()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="off">Altyazı: Kapalı</option><option value="tr">💬 TR Yazı</option><option value="en">💬 EN Yazı</option></select>
+      <select id="al" onchange="playDub()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
+      <select id="sl" onchange="playDub()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="off">Yazı: Kapalı</option><option value="tr">💬 TR</option><option value="en">💬 EN</option></select>
     </div>
   </div>
   <div class="sub-line" id="sb" style="display:none"></div>
   <div class="bot-bar">
     <span id="ep" style="font-size:13px;font-weight:bold">Bölüm 1 / 50</span>
-    <button class="btn" onclick="nextEp()">Sonraki Bölüm ⏭</button>
+    <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
   </div>
 </div></div>
-
 <script>
-const vids=[
-  "https://mixkit.co",
-  "https://mixkit.co",
-  "https://mixkit.co",
-  "https://mixkit.co"
+const sampleVids=[
+  "https://googleapis.com",
+  "https://googleapis.com",
+  "https://googleapis.com"
 ];
-let movies=JSON.parse(localStorage.getItem("dw_vids")||"[]"),curM=null,epNum=1,aud=null;
+let movies=JSON.parse(localStorage.getItem("dw_studio")||"[]"),curM=null,epNum=1,aud=null;
+
+function openKeys(){fk.value=localStorage.getItem("fk")||"";ek.value=localStorage.getItem("ek")||"";km.style.display='flex';}
+function saveKeys(){localStorage.setItem("fk",fk.value.trim());localStorage.setItem("ek",ek.value.trim());km.style.display='none';alert("Kaydedildi!");}
 
 function render(){
-  const defaults=[{title:"Yasak Sözleşme",v:1},{title:"Karanlık İntikam",v:2},{title:"Patronun Sırrı",v:3}];
+  const defaults=[
+    {title:"Yasak Sözleşme",url:sampleVids.at(0)},
+    {title:"Karanlık İntikam",url:sampleVids.at(1)},
+    {title:"Patronun Sırrı",url:sampleVids.at(2)}
+  ];
   const all=[...movies,...defaults];
-  list.innerHTML=all.map((x,i)=>`<div class="card" onclick="openMovie('${x.title}',${x.v||i})"><video muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" src="${vids[(x.v||i)%vids.length]}"></video><div class="card-t">${x.title}</div></div>`).join("");
+  list.innerHTML=all.map(x=>`<div class="card" onclick="openMovie('${x.title}','${x.url}')"><video muted loop playsinline autoplay src="${x.url}"></video><div class="card-t">${x.title}</div></div>`).join("");
 }
 render();
 
-function createMovie(){
-  const t=pr.value.trim();if(!t)return;
-  const vIdx=Math.floor(Math.random()*vids.length);
-  movies.unshift({title:t.slice(0,22),v:vIdx});
-  localStorage.setItem("dw_vids",JSON.stringify(movies.slice(0,15)));
-  render();m.style.display='none';pr.value="";openMovie(t,vIdx);
+async function generateRealVideo(){
+  const prompt=pr.value.trim();if(!prompt)return alert("Sahne konusu yaz!");
+  const fKey=localStorage.getItem("fk");
+  if(!fKey){
+    const demoUrl=sampleVids.at(Math.floor(Math.random()*sampleVids.length));
+    movies.unshift({title:prompt.slice(0,22),url:demoUrl});
+    localStorage.setItem("dw_studio",JSON.stringify(movies.slice(0,15)));
+    render();m.style.display='none';openMovie(prompt,demoUrl);return;
+  }
+  ld.style.display='block';
+  try{
+    const model=eng.value;
+    const res=await fetch(`https://fal.run{model}`,{
+      method:"POST",headers:{"Authorization":`Key ${fKey}`,"Content-Type":"application/json"},
+      body:JSON.stringify({prompt:prompt+", vertical 9:16 cinematic drama movie scene, 4k",aspect_ratio:"9:16"})
+    });
+    const q=await res.json();
+    if(!q.request_id)throw new Error(q.detail||"Video kuyruğa alınamadı.");
+    let videoUrl="";
+    for(let i=0;i<30;i++){
+      await new Promise(r=>setTimeout(r,4000));
+      const st=await fetch(`https://fal.run{model}/requests/${q.request_id}`,{headers:{"Authorization":`Key ${fKey}`}});
+      const stData=await st.json();
+      if(stData.video?.url){videoUrl=stData.video.url;break;}
+      if(stData.status==="FAILED")throw new Error("Video üretimi başarısız.");
+    }
+    if(!videoUrl)throw new Error("Zaman aşımı.");
+    movies.unshift({title:prompt.slice(0,22),url:videoUrl});
+    localStorage.setItem("dw_studio",JSON.stringify(movies.slice(0,15)));
+    render();ld.style.display='none';m.style.display='none';openMovie(prompt,videoUrl);
+  }catch(e){ld.style.display='none';alert("Hata: "+e.message);}
 }
 
-function openMovie(title,vIdx){curM={title,v:vIdx};epNum=1;p.style.display='flex';playScene();}
+function openMovie(title,url){curM={title,url};epNum=1;p.style.display='flex';playDub();}
 function closeP(){p.style.display='none';vid.pause();if(aud)aud.pause();speechSynthesis.cancel();}
 
-async function playScene(){
-  vid.src=vids[(curM.v+epNum)%vids.length];vid.play();
+async function playDub(){
+  vid.src=curM.url;vid.play();
   ep.innerText=`${curM.title} • Bölüm ${epNum}/50`;
   const lines={
-    tr:`${curM.title}, bölüm ${epNum}. Artık hiçbir şey eskisi gibi olmayacak, gerçekler ortaya çıkıyor.`,
-    en:`${curM.title}, episode ${epNum}. Nothing will ever be the same again, the truth is coming out.`,
-    es:`${curM.title}, episodio ${epNum}. Nada volverá a ser igual, la verdad sale a la luz.`
+    tr:`${curM.title}, bölüm ${epNum}. Artık hiçbir şey eskisi gibi olmayacak.`,
+    en:`${curM.title}, episode ${epNum}. Nothing will ever be the same again.`,
+    es:`${curM.title}, episodio ${epNum}. Nada volverá a ser igual.`,
+    de:`${curM.title}, Folge ${epNum}. Nichts wird mehr so sein wie früher.`,
+    ar:`${curM.title}، الحلقة ${epNum}. لن يعود أي شيء كما كان من قبل.`
   };
-  if(sl.value==="off"){sb.style.display="none";}else{sb.style.display="block";sb.innerText=lines[sl.value];}
+  if(sl.value==="off"){sb.style.display="none";}else{sb.style.display="block";sb.innerText=lines[sl.value]||lines.tr;}
   if(aud)aud.pause();speechSynthesis.cancel();
-
   const eKey=localStorage.getItem("ek");
   if(eKey){
     try{
-      const r=await fetch("https://elevenlabs.io",{method:"POST",headers:{"xi-api-key":eKey,"Content-Type":"application/json"},body:JSON.stringify({text:lines[al.value],model_id:"eleven_multilingual_v2"})});
+      const r=await fetch("https://elevenlabs.io",{method:"POST",headers:{"xi-api-key":eKey,"Content-Type":"application/json"},body:JSON.stringify({text:lines[al.value]||lines.tr,model_id:"eleven_multilingual_v2"})});
       if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();return;}
     }catch(e){}
   }
-  const u=new SpeechSynthesisUtterance(lines[al.value]);
-  u.lang=al.value==="tr"?"tr-TR":al.value==="en"?"en-US":"es-ES";
+  const u=new SpeechSynthesisUtterance(lines[al.value]||lines.tr);
+  u.lang=al.value==="tr"?"tr-TR":al.value==="en"?"en-US":al.value==="es"?"es-ES":al.value==="de"?"de-DE":"ar-SA";
   speechSynthesis.speak(u);
 }
 
-function nextEp(){if(epNum<50){epNum++;playScene();}else closeP();}
+function nextEp(){if(epNum<50){epNum++;playDub();}else closeP();}
 </script></body></html>
