@@ -9,12 +9,14 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .btn-s{background:#222;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:8px;cursor:pointer}
 .hero{padding:40px 20px;background:linear-gradient(to top,#0b0b0f,transparent),url('https://unsplash.com') center/cover}
 .row{display:flex;gap:10px;padding:15px;overflow-x:auto}
-.card{min-width:135px;height:200px;background:#1a1a24;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;position:relative}
+.card{min-width:135px;height:200px;background:#1a1a24;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent)}
+.card b,.card span{position:relative;z-index:2}
 .modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;justify-content:center;align-items:center;padding:15px}
 .box{background:#16161d;padding:18px;border-radius:12px;width:100%;max-width:380px;border:1px solid #2a2a35}
 input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
-.vframe{width:100%;max-width:380px;height:95vh;background:#111;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;overflow:hidden;background-size:cover;background-position:center}
-.sub{background:rgba(0,0,0,.8);padding:12px;margin:14px;border-radius:8px;text-align:center;font-size:15px}
+.vframe{width:100%;max-width:380px;height:95vh;background:#111;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;transition:background-image .4s}
+.sub{background:rgba(0,0,0,.82);padding:12px;margin:14px;border-radius:8px;text-align:center;font-size:15px;line-height:1.4}
 </style></head>
 <body>
 <header>
@@ -24,8 +26,8 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
     <button class="btn" onclick="m.style.display='flex'">+ AI Dizi</button>
   </div>
 </header>
-<div class="hero"><h2>Gecenin Varisi</h2><p style="margin:6px 0;color:#ccc;font-size:13px">50 Bölüm • TR / EN / ES / DE / AR</p><button class="btn" onclick="demo()">▶ İzle</button></div>
-<div class="row" id="list"><div class="card" style="background-image:url('https://unsplash.com')" onclick="demo()"><b>Yasak Sözleşme</b></div></div>
+<div class="hero"><h2>Gecenin Varisi</h2><p style="margin:6px 0;color:#ccc;font-size:13px">50 Bölüm • Kadın/Erkek Dublaj • 5 Dil</p><button class="btn" onclick="demo()">▶ İzle</button></div>
+<div class="row" id="list"></div>
 
 <div class="modal" id="km"><div class="box">
   <h3 style="margin-bottom:10px">🔐 Şifreli API Kasası</h3>
@@ -41,7 +43,7 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
   <textarea id="pr" rows="3" placeholder="Hikaye konusunu yaz..."></textarea>
   <input id="upin" type="password" maxlength="6" placeholder="Kasa PIN Şifreni Gir">
   <button class="btn" style="width:100%" onclick="gen()">✨ Şifreyi Çöz ve Üret</button>
-  <p id="ld" style="display:none;color:#a855f7;margin-top:8px;text-align:center">Üretiliyor...</p>
+  <p id="ld" style="display:none;color:#a855f7;margin-top:8px;text-align:center">Sahne ve sesler hazırlanıyor...</p>
   <button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Vazgeç</button>
 </div></div>
 
@@ -58,24 +60,38 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
   </div>
 </div></div>
 <script>
-const VOICE_ID="21m00Tcm4TlvDq8ikWAM";
-let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="";
-const imgs=["https://unsplash.com","https://unsplash.com","https://unsplash.com"];
+const VOICES={F:"21m00Tcm4TlvDq8ikWAM",M:"pNInz6obpgDQGcFmaJgB"};
+let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="",saved=JSON.parse(localStorage.getItem("dw_lib")||"[]");
+const imgs=["https://unsplash.com","https://unsplash.com","https://unsplash.com","https://unsplash.com"];
 
-// XOR + Base64 Şifreleme ve Çözme
-function xorCrypt(str,pin){return Array.from(str).map((c,i)=>String.fromCharCode(c.charCodeAt(0)^pin.charCodeAt(i%pin.length))).join("");}
+function renderLib(){
+  list.innerHTML=`<div class="card" style="background-image:url('${imgs[1]}')" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#aaa">Demo</span></div>`+
+  saved.map((item,i)=>`<div class="card" style="background-image:url('${imgs[i%imgs.length]}')" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#aaa">Bölüm ${item.ep}</span></div>`).join("");
+}
+renderLib();
+
+function xorCrypt(str,p){return Array.from(str).map((c,i)=>String.fromCharCode(c.charCodeAt(0)^p.charCodeAt(i%p.length))).join("");}
 function lockKeys(){
   if(!gk.value||!ek.value||!pin.value)return alert("Tüm alanları ve PIN kodunu doldur!");
   localStorage.setItem("v_g",btoa(xorCrypt(gk.value.trim(),pin.value)));
   localStorage.setItem("v_e",btoa(xorCrypt(ek.value.trim(),pin.value)));
-  gk.value="";ek.value="";pin.value="";km.style.display="none";alert("Anahtarlar PIN ile şifrelenip kilitlendi!");
+  gk.value="";ek.value="";pin.value="";km.style.display="none";alert("Anahtarlar PIN ile şifrelendi!");
 }
 function unlockKey(item,p){try{return xorCrypt(atob(localStorage.getItem(item)),p);}catch(e){return "";}}
 
 function demo(){
+  if(!activeEKey){const pVal=prompt("Seslendirme için Kasa PIN kodunu gir (İstersen boş geç):");if(pVal)activeEKey=unlockKey("v_e",pVal);}
   topic="Gecenin Varisi";epNum=1;
-  sc=[{tr:"Bu yağmurlu gecede karşıma çıkman tesadüf olamaz!",en:"Meeting you on this rainy night is no coincidence!",es:"¡Encontrarte en esta noche lluviosa no es coincidencia!",de:"Dich in dieser Regennacht zu treffen ist kein Zufall!",ar:"لقاؤك في هذه الليلة الممطرة ليس صدفة!"}];
+  sc=[
+    {g:"F",tr:"Bu yağmurlu gecede karşıma çıkman tesadüf olamaz!",en:"Meeting you on this rainy night is no coincidence!",es:"¡Encontrarte en esta noche lluviosa no es coincidencia!",de:"Dich in dieser Regennacht zu treffen ist kein Zufall!",ar:"لقاؤك في هذه الليلة الممطرة ليس صدفة!"},
+    {g:"M",tr:"Bana yalan söylemeyi bırak! Gerçekleri artık biliyorum.",en:"Stop lying to me! I know the truth now.",es:"¡Deja de mentirme! Ahora sé la verdad.",de:"Hör auf mich anzulügen! Ich kenne jetzt die Wahrheit.",ar:"توقف عن الكذب علي! أنا أعرف الحقيقة الآن."}
+  ];
   idx=0;p.style.display='flex';play();
+}
+
+function openSaved(i){
+  if(!activeEKey){const pVal=prompt("Seslendirme için Kasa PIN kodunu gir:");if(pVal)activeEKey=unlockKey("v_e",pVal);}
+  topic=saved[i].title;epNum=saved[i].ep;sc=saved[i].scenes;idx=0;p.style.display='flex';play();
 }
 
 async function gen(isNext=false){
@@ -86,7 +102,7 @@ async function gen(isNext=false){
   if(!isNext){topic=pr.value.trim();epNum=1;}
   if(!topic)return;
   ld.style.display='block';
-  const prompt=`50 bölümlük mikro-dizinin ${epNum}. bölümü için 3 dramatik replik yaz. Konu: ${topic}. Sadece JSON dizisi döndür: [{"tr":"...","en":"...","es":"...","de":"...","ar":"..."}]`;
+  const prompt=`50 bölümlük mikro-dizinin ${epNum}. bölümü için 3 dramatik karşılıklı replik yaz. Konu: ${topic}. Konuşan kadınsa g:"F", erkekse g:"M" yaz. Sadece geçerli JSON dizisi döndür: [{"g":"F","tr":"...","en":"...","es":"...","de":"...","ar":"..."}]`;
   try{
     const r=await fetch("https://googleapis.com",{
       method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":gKey},
@@ -94,10 +110,12 @@ async function gen(isNext=false){
     });
     const d=await r.json();
     if(d.error)throw new Error(d.error.message);
-    sc=JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g,"").trim());
-    if(!isNext)list.innerHTML=`<div class="card" style="background-image:url('${imgs[0]}')" onclick="idx=0;p.style.display='flex';play()"><b>${topic.slice(0,18)}</b></div>`+list.innerHTML;
+    sc=JSON.parse(d.candidates.content.parts.text.replace(/```json|```/g,"").trim());
+    saved.unshift({title:topic.slice(0,22),ep:epNum,scenes:sc});
+    localStorage.setItem("dw_lib",JSON.stringify(saved.slice(0,20)));
+    renderLib();
     ld.style.display='none';m.style.display='none';idx=0;p.style.display='flex';play();
-  }catch(e){ld.style.display='none';alert("Hata (PIN veya API kontrol et): "+e.message);}
+  }catch(e){ld.style.display='none';alert("Hata: "+e.message);}
 }
 
 async function play(){
@@ -106,8 +124,9 @@ async function play(){
   sb.innerText=s[sl.value]||s.tr;ep.innerText=`Bölüm ${epNum}/50 • Sahne ${idx+1}/${sc.length}`;
   if(aud)aud.pause();
   if(!activeEKey)return;
+  const vId=VOICES[s.g]||VOICES.F;
   try{
-    const r=await fetch(`https://elevenlabs.io{VOICE_ID}`,{method:"POST",headers:{"xi-api-key":activeEKey,"Content-Type":"application/json"},body:JSON.stringify({text:s[al.value]||s.tr,model_id:"eleven_multilingual_v2"})});
+    const r=await fetch(`https://elevenlabs.io{vId}`,{method:"POST",headers:{"xi-api-key":activeEKey,"Content-Type":"application/json"},body:JSON.stringify({text:s[al.value]||s.tr,model_id:"eleven_multilingual_v2"})});
     if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();}
   }catch(e){}
 }
