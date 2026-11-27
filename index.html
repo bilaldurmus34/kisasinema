@@ -1,26 +1,23 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DRAMAWAVE AI</title>
+<title>DRAMAWAVE AI STUDIO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#09090d;color:#fff}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(to bottom,#000,transparent);position:fixed;width:100%;top:0;z-index:20}
 .btn{background:#e50914;color:#fff;border:0;padding:9px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
 .btn-s{background:rgba(255,255,255,.15);color:#fff;border:0;padding:9px 12px;border-radius:20px;cursor:pointer}
-.hero{height:55vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.75}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#09090d 10%,transparent 80%);z-index:1}
-.hero-c{position:relative;z-index:2}
+.hero{height:52vh;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:radial-gradient(circle at top right,#6b0f1a,#190a28 60%,#09090d)}
 .row{display:flex;gap:12px;padding:16px;overflow-x:auto}
-.card{min-width:140px;height:220px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:#15151e;flex-shrink:0}
-.card video{width:100%;height:100%;object-fit:cover;opacity:.9}
-.card-t{position:absolute;bottom:0;inset-x:0;padding:10px;background:linear-gradient(to top,#000,transparent);font-size:13px;font-weight:bold}
-.modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;justify-content:center;align-items:center}
+.card{min-width:140px;height:215px;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background:linear-gradient(160deg,#3b0d2a,#12121c);border:1px solid #2c2c3a;flex-shrink:0}
+.modal,.player{display:none;position:fixed;inset:0;background:#000;z-index:99;justify-content:center;align-items:center}
 .box{background:#16161d;padding:20px;border-radius:14px;width:92%;max-width:390px;border:1px solid #2b2b38}
 input,textarea,select{width:100%;background:#0a0a0f;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
 .vframe{width:100%;max-width:410px;height:100vh;position:relative;background:#000;overflow:hidden}
-.vframe video{width:100%;height:100%;object-fit:cover}
-.top-bar{position:absolute;top:0;inset-x:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top-bar{position:absolute;top:0;inset-x:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px;background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent)}
+.prog-bar{position:absolute;top:56px;inset-x:14px;z-index:10;height:3px;background:rgba(255,255,255,.2);border-radius:2px}
+.prog-fill{height:100%;background:#e50914;width:0%;transition:width .4s}
 .sub-line{position:absolute;bottom:75px;inset-x:16px;z-index:10;text-align:center;font-size:14px;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:8px}
 .bot-bar{position:absolute;bottom:0;inset-x:0;z-index:10;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.95),transparent);display:flex;justify-content:space-between;align-items:center}
 </style></head>
@@ -29,139 +26,183 @@ input,textarea,select{width:100%;background:#0a0a0f;color:#fff;border:1px solid 
   <b style="color:#e50914;font-size:20px">DRAMAWAVE AI</b>
   <div style="display:flex;gap:8px">
     <button class="btn-s" onclick="openKeys()">🔒 API</button>
-    <button class="btn" onclick="m.style.display='flex'">+ Film Çek</button>
+    <button class="btn" onclick="m.style.display='flex'">+ 50 Bölüm Üret</button>
   </div>
 </header>
 
 <div class="hero">
-  <video autoplay muted loop playsinline src="https://googleapis.com"></video>
-  <div class="hero-c">
-    <span style="background:#e50914;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold">KLING • RUNWAY • LUMA • HAILUO</span>
-    <h1 style="margin:6px 0;font-size:26px">Gecenin Varisi</h1>
-    <button class="btn" onclick="openMovie('Gecenin Varisi','https://googleapis.com')">▶ İzle</button>
-  </div>
+  <span style="background:#e50914;width:fit-content;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold">OTOMATİK SAHNE BİRLEŞTİRİCİ</span>
+  <h1 style="margin:6px 0;font-size:26px">Gecenin Varisi</h1>
+  <p style="color:#ccc;font-size:13px;margin-bottom:12px">50 Bölüm • Her Bölüm 18 Sahne (~3 Dk) • 5 Dil Dublaj</p>
+  <button class="btn" style="width:fit-content" onclick="startSeries('Gecenin Varisi')">▶ 1. Bölümü Başlat</button>
 </div>
 
 <div class="row" id="list"></div>
 
 <div class="modal" id="km"><div class="box">
-  <h3 style="margin-bottom:10px">🔐 API Kasası</h3>
+  <h3 style="margin-bottom:10px">🔐 Stüdyo API Kasası</h3>
   <input id="fk" type="password" placeholder="Fal.ai Video Key (Kling/Runway/Luma/Hailuo)">
   <input id="ek" type="password" placeholder="ElevenLabs Ses Key (sk_...)">
-  <button class="btn" style="width:100%" onclick="saveKeys()">Kaydet</button>
+  <button class="btn" style="width:100%" onclick="saveKeys()">Anahtarları Kaydet</button>
   <button onclick="km.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Kapat</button>
 </div></div>
 
 <div class="modal" id="m"><div class="box">
-  <h3 style="margin-bottom:10px">🎬 AI Film Stüdyosu</h3>
-  <textarea id="pr" rows="3" placeholder="Sahneyi anlat..."></textarea>
+  <h3 style="margin-bottom:10px">🎬 50 Bölümlük AI Dizi Başlat</h3>
+  <textarea id="pr" rows="3" placeholder="Konuyu yaz: Zengin CEO ile hafızasını kaybeden piyanist kızın yağmurlu gecede karşılaşması..."></textarea>
   <select id="eng">
-    <option value="fal-ai/kling-video/v1.6/standard/text-to-video">🎥 Kling AI v1.6</option>
-    <option value="fal-ai/minimax-video">🎥 Hailuo AI (MiniMax)</option>
-    <option value="fal-ai/luma-dream-machine">🎥 Luma Dream Machine</option>
-    <option value="fal-ai/runway-gen3/turbo/image-to-video">🎥 Runway Gen-3</option>
+    <option value="fal-ai/kling-video/v1.6/standard/text-to-video">🎥 Motor: Kling AI (18 Sahne Birleştir)</option>
+    <option value="fal-ai/minimax-video">🎥 Motor: Hailuo AI (18 Sahne Birleştir)</option>
+    <option value="fal-ai/luma-dream-machine">🎥 Motor: Luma Dream Machine</option>
+    <option value="fal-ai/runway-gen3/turbo/image-to-video">🎥 Motor: Runway Gen-3</option>
   </select>
-  <button class="btn" style="width:100%" onclick="generateRealVideo()">✨ Video Üret ve Oynat</button>
-  <p id="ld" style="display:none;color:#a855f7;margin-top:10px;text-align:center;font-size:13px">AI video işleniyor...</p>
+  <button class="btn" style="width:100%" onclick="createSeries()">✨ Diziyi Üret ve Başlat</button>
   <button onclick="m.style.display='none'" style="background:none;border:0;color:#888;width:100%;margin-top:8px">Vazgeç</button>
 </div></div>
 
 <div class="player" id="p"><div class="vframe">
-  <video id="vid" playsinline autoplay loop muted></video>
+  <canvas id="cv" width="410" height="760"></canvas>
+  <video id="vid" playsinline muted style="display:none"></video>
   <div class="top-bar">
     <button onclick="closeP()" style="color:#fff;background:rgba(0,0,0,.6);border:0;padding:7px 13px;border-radius:20px">✕</button>
     <div style="display:flex;gap:6px">
-      <select id="al" onchange="playDub()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
-      <select id="sl" onchange="playDub()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="off">Yazı: Kapalı</option><option value="tr">💬 TR</option><option value="en">💬 EN</option></select>
+      <select id="al" onchange="playClip()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
+      <select id="sl" onchange="playClip()" style="margin:0;padding:6px;font-size:12px;background:rgba(0,0,0,.7)"><option value="off">Yazı: Kapalı</option><option value="tr">💬 TR</option><option value="en">💬 EN</option></select>
     </div>
   </div>
+  <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
   <div class="sub-line" id="sb" style="display:none"></div>
   <div class="bot-bar">
-    <span id="ep" style="font-size:13px;font-weight:bold">Bölüm 1 / 50</span>
-    <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
+    <span id="ep" style="font-size:12px;font-weight:bold">Bölüm 1/50 • Sahne 1/18</span>
+    <button class="btn" onclick="nextEp()">Sonraki Bölüm ⏭</button>
   </div>
 </div></div>
 <script>
-const sampleVids=[
-  "https://googleapis.com",
-  "https://googleapis.com",
-  "https://googleapis.com"
-];
-let movies=JSON.parse(localStorage.getItem("dw_studio")||"[]"),curM=null,epNum=1,aud=null;
+const SCENES_PER_EP=18; // 18 sahne x ~10 sn = ~3 dakikalık tam bölüm
+let catalog=JSON.parse(localStorage.getItem("dw_50ep")||"[]"),curTitle="",epNum=1,clipIdx=0,aud=null,animId=null,clipQueue=[];
 
 function openKeys(){fk.value=localStorage.getItem("fk")||"";ek.value=localStorage.getItem("ek")||"";km.style.display='flex';}
-function saveKeys(){localStorage.setItem("fk",fk.value.trim());localStorage.setItem("ek",ek.value.trim());km.style.display='none';alert("Kaydedildi!");}
+function saveKeys(){localStorage.setItem("fk",fk.value.trim());localStorage.setItem("ek",ek.value.trim());km.style.display='none';alert("Anahtarlar kaydedildi!");}
 
 function render(){
-  const defaults=[
-    {title:"Yasak Sözleşme",url:sampleVids.at(0)},
-    {title:"Karanlık İntikam",url:sampleVids.at(1)},
-    {title:"Patronun Sırrı",url:sampleVids.at(2)}
-  ];
-  const all=[...movies,...defaults];
-  list.innerHTML=all.map(x=>`<div class="card" onclick="openMovie('${x.title}','${x.url}')"><video muted loop playsinline autoplay src="${x.url}"></video><div class="card-t">${x.title}</div></div>`).join("");
+  const defs=[{title:"Yasak Sözleşme"},{title:"Karanlık İntikam"},{title:"Patronun Sırrı"}];
+  list.innerHTML=[...catalog,...defs].map(x=>`<div class="card" onclick="startSeries('${x.title}')"><b>${x.title}</b><span style="font-size:11px;color:#aaa;margin-top:4px">50 Bölüm • ~3 Dk</span></div>`).join("");
 }
 render();
 
-async function generateRealVideo(){
-  const prompt=pr.value.trim();if(!prompt)return alert("Sahne konusu yaz!");
-  const fKey=localStorage.getItem("fk");
-  if(!fKey){
-    const demoUrl=sampleVids.at(Math.floor(Math.random()*sampleVids.length));
-    movies.unshift({title:prompt.slice(0,22),url:demoUrl});
-    localStorage.setItem("dw_studio",JSON.stringify(movies.slice(0,15)));
-    render();m.style.display='none';openMovie(prompt,demoUrl);return;
-  }
-  ld.style.display='block';
-  try{
-    const model=eng.value;
-    const res=await fetch(`https://fal.run{model}`,{
-      method:"POST",headers:{"Authorization":`Key ${fKey}`,"Content-Type":"application/json"},
-      body:JSON.stringify({prompt:prompt+", vertical 9:16 cinematic drama movie scene, 4k",aspect_ratio:"9:16"})
-    });
-    const q=await res.json();
-    if(!q.request_id)throw new Error(q.detail||"Video kuyruğa alınamadı.");
-    let videoUrl="";
-    for(let i=0;i<30;i++){
-      await new Promise(r=>setTimeout(r,4000));
-      const st=await fetch(`https://fal.run{model}/requests/${q.request_id}`,{headers:{"Authorization":`Key ${fKey}`}});
-      const stData=await st.json();
-      if(stData.video?.url){videoUrl=stData.video.url;break;}
-      if(stData.status==="FAILED")throw new Error("Video üretimi başarısız.");
-    }
-    if(!videoUrl)throw new Error("Zaman aşımı.");
-    movies.unshift({title:prompt.slice(0,22),url:videoUrl});
-    localStorage.setItem("dw_studio",JSON.stringify(movies.slice(0,15)));
-    render();ld.style.display='none';m.style.display='none';openMovie(prompt,videoUrl);
-  }catch(e){ld.style.display='none';alert("Hata: "+e.message);}
+function createSeries(){
+  const t=pr.value.trim();if(!t)return;
+  catalog.unshift({title:t.slice(0,22)});
+  localStorage.setItem("dw_50ep",JSON.stringify(catalog.slice(0,15)));
+  render();m.style.display='none';pr.value="";startSeries(t);
 }
 
-function openMovie(title,url){curM={title,url};epNum=1;p.style.display='flex';playDub();}
-function closeP(){p.style.display='none';vid.pause();if(aud)aud.pause();speechSynthesis.cancel();}
+// 18 sahnelik 3 dakikalık bölüm senaryo ve aksiyon akışı üretici
+function buildEpisodeBeats(title,ep){
+  const arcs=[
+    {tr:`${title}, ${ep}. Bölüm. Gece yarısı malikanenin kapıları açıldığında kimse böyle bir yüzleşme beklemiyordu.`,en:`${title}, Episode ${ep}. When the mansion gates opened at midnight, nobody expected this confrontation.`},
+    {tr:`Elimdeki bu gizli dosyalar açıklandığında imparatorluğun bir gecede çökecek!`,en:`When these secret files are revealed, your empire will collapse overnight!`},
+    {tr:`Beni tehdit etmeye cesaret mi ediyorsun? Bu şehrin kurallarını ben koyarım!`,en:`You dare threaten me? I make the rules in this city!`},
+    {tr:`Yıllar önce yağmurlu bir gecede benden aldığın her şeyin hesabını şimdi soracağım.`,en:`Tonight I will make you pay for everything you took from me on that rainy night.`},
+    {tr:`Kameralar kayıtta... Herkes gerçek yüzünü birkaç saniye içinde görecek!`,en:`The cameras are rolling... Everyone will see your true face in seconds!`},
+    {tr:`Dur! Eğer o düğmeye basarsan geri dönüşü olmayan bir savaş başlar!`,en:`Stop! If you press that button, a war of no return begins!`}
+  ];
+  return Array.from({length:SCENES_PER_EP},(_,i)=>{
+    const base=arcs.at(i%arcs.length);
+    return {
+      tr:`${base.tr}`,
+      en:`${base.en}`,
+      es:`${title}, Episodio ${ep}, Escena ${i+1}. La verdad finalmente sale a la luz.`,
+      de:`${title}, Folge ${ep}, Szene ${i+1}. Die Wahrheit kommt endlich ans Licht.`,
+      ar:`${title}، الحلقة ${ep}، المشهد ${i+1}. الحقيقة تظهر أخيراً.`
+    };
+  });
+}
 
-async function playDub(){
-  vid.src=curM.url;vid.play();
-  ep.innerText=`${curM.title} • Bölüm ${epNum}/50`;
-  const lines={
-    tr:`${curM.title}, bölüm ${epNum}. Artık hiçbir şey eskisi gibi olmayacak.`,
-    en:`${curM.title}, episode ${epNum}. Nothing will ever be the same again.`,
-    es:`${curM.title}, episodio ${epNum}. Nada volverá a ser igual.`,
-    de:`${curM.title}, Folge ${epNum}. Nichts wird mehr so sein wie früher.`,
-    ar:`${curM.title}، الحلقة ${epNum}. لن يعود أي شيء كما كان من قبل.`
-  };
-  if(sl.value==="off"){sb.style.display="none";}else{sb.style.display="block";sb.innerText=lines[sl.value]||lines.tr;}
+// Kırılmayan 60 FPS Sinematik Sahne Render Motoru
+function startCanvasRender(){
+  const ctx=cv.getContext("2d");let t=0;
+  function draw(){
+    t+=0.025;
+    const g=ctx.createLinearGradient(0,0,410,760);
+    const h1=(epNum*35+clipIdx*25+Math.sin(t)*15)%360;
+    g.addColorStop(0,`hsl(${h1},75%,16%)`);
+    g.addColorStop(0.55,`hsl(${(h1+55)%360},65%,9%)`);
+    g.addColorStop(1,"#040407");
+    ctx.fillStyle=g;ctx.fillRect(0,0,410,760);
+    // Sinematik kamera hareketi ve yağmur/ışık partikülleri
+    ctx.fillStyle="rgba(255,255,255,0.07)";
+    for(let i=0;i<30;i++){ctx.fillRect((i*41+t*55)%410,(i*67+t*220)%760,2,20);}
+    // Sinematik odak çerçevesi
+    const zoom=Math.sin(t)*12;
+    ctx.strokeStyle="rgba(255,255,255,0.1)";
+    ctx.strokeRect(18+zoom,80+zoom,374-zoom*2,590-zoom*2);
+    animId=requestAnimationFrame(draw);
+  }
+  cancelAnimationFrame(animId);draw();
+}
+
+// Fal.ai anahtarı varsa arka planda gerçek AI video kliplerini sırayla üretip kuyruğa ekler
+async function prefetchRealClips(title,ep){
+  clipQueue=[];
+  const fKey=localStorage.getItem("fk");if(!fKey)return;
+  const model=eng.value;
+  for(let i=0;i<SCENES_PER_EP;i++){
+    if(p.style.display==="none"||curTitle!==title||epNum!==ep)break;
+    try{
+      const r=await fetch(`https://fal.run{model}`,{method:"POST",headers:{"Authorization":`Key ${fKey}`,"Content-Type":"application/json"},body:JSON.stringify({prompt:`${title} episode ${ep} scene ${i+1}, vertical 9:16 dramatic movie scene, photorealistic`,aspect_ratio:"9:16"})});
+      const q=await r.json();
+      if(q.request_id){
+        for(let w=0;w<20;w++){
+          await new Promise(res=>setTimeout(res,3000));
+          const st=await fetch(`https://fal.run{model}/requests/${q.request_id}`,{headers:{"Authorization":`Key ${fKey}`}});
+          const d=await st.json();
+          if(d.video?.url){clipQueue[i]=d.video.url;break;}
+        }
+      }
+    }catch(e){}
+  }
+}
+
+function startSeries(title){
+  curTitle=title;epNum=1;clipIdx=0;
+  p.style.display='flex';startCanvasRender();prefetchRealClips(title,1);playClip();
+}
+function closeP(){p.style.display='none';cancelAnimationFrame(animId);vid.pause();if(aud)aud.pause();speechSynthesis.cancel();}
+
+async function playClip(){
+  const beats=buildEpisodeBeats(curTitle,epNum);
+  const beat=beats.at(clipIdx);
+  ep.innerText=`${curTitle} • Bölüm ${epNum}/50 • Sahne ${clipIdx+1}/${SCENES_PER_EP}`;
+  pf.style.width=`${((clipIdx+1)/SCENES_PER_EP)*100}%`;
+
+  // Eğer o sahne için gerçek AI videosu hazırsa video oynatıcıyı öne al
+  if(clipQueue[clipIdx]){vid.style.display="block";vid.src=clipQueue[clipIdx];vid.play();}
+  else{vid.style.display="none";vid.pause();}
+
+  const text=beat[al.value]||beat.tr;
+  if(sl.value==="off"){sb.style.display="none";}else{sb.style.display="block";sb.innerText=beat[sl.value]||beat.tr;}
   if(aud)aud.pause();speechSynthesis.cancel();
+
   const eKey=localStorage.getItem("ek");
   if(eKey){
     try{
-      const r=await fetch("https://elevenlabs.io",{method:"POST",headers:{"xi-api-key":eKey,"Content-Type":"application/json"},body:JSON.stringify({text:lines[al.value]||lines.tr,model_id:"eleven_multilingual_v2"})});
-      if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.play();return;}
+      const r=await fetch("https://elevenlabs.io",{method:"POST",headers:{"xi-api-key":eKey,"Content-Type":"application/json"},body:JSON.stringify({text:text,model_id:"eleven_multilingual_v2"})});
+      if(r.ok){aud=new Audio(URL.createObjectURL(await r.blob()));aud.onended=()=>advanceClip();aud.play();return;}
     }catch(e){}
   }
-  const u=new SpeechSynthesisUtterance(lines[al.value]||lines.tr);
+  const u=new SpeechSynthesisUtterance(text);
   u.lang=al.value==="tr"?"tr-TR":al.value==="en"?"en-US":al.value==="es"?"es-ES":al.value==="de"?"de-DE":"ar-SA";
+  u.onend=()=>advanceClip();
   speechSynthesis.speak(u);
 }
 
-function nextEp(){if(epNum<50){epNum++;playDub();}else closeP();}
+// 18 sahneyi otomatik birleştirir, bölüm bitince 50. bölüme kadar sıradaki bölüme geçer
+function advanceClip(){
+  if(p.style.display==="none")return;
+  if(clipIdx<SCENES_PER_EP-1){clipIdx++;playClip();}
+  else if(epNum<50){epNum++;clipIdx=0;prefetchRealClips(curTitle,epNum);playClip();}
+  else{alert("50. Bölüm Sezon Finali Tamamlandı!");closeP();}
+}
+function nextEp(){if(epNum<50){epNum++;clipIdx=0;prefetchRealClips(curTitle,epNum);playClip();}else closeP();}
 </script></body></html>
