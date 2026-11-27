@@ -7,16 +7,14 @@
 header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#000}
 .btn{background:#e50914;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
 .btn-s{background:#222;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:8px;cursor:pointer}
-.hero{padding:40px 20px;background:linear-gradient(to top,#0b0b0f,transparent),url('https://unsplash.com') center/cover}
-.row{display:flex;gap:10px;padding:15px;overflow-x:auto}
-.card{min-width:135px;height:200px;background:#1a1a24;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent)}
-.card b,.card span{position:relative;z-index:2}
+.hero{padding:45px 20px;background:radial-gradient(circle at top right,#4a0e17,#140a1f 55%,#0b0b0f 95%);border-bottom:1px solid #222}
+.row{display:flex;gap:12px;padding:15px;overflow-x:auto}
+.card{min-width:140px;height:205px;background:linear-gradient(160deg,#2b102f,#12121a);border:1px solid #2e2e3e;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden}
 .modal,.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;justify-content:center;align-items:center;padding:15px}
 .box{background:#16161d;padding:18px;border-radius:12px;width:100%;max-width:380px;border:1px solid #2a2a35}
 input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin-bottom:10px}
-.vframe{width:100%;max-width:380px;height:95vh;background:#111;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;transition:background-image .4s}
-.sub{background:rgba(0,0,0,.82);padding:12px;margin:14px;border-radius:8px;text-align:center;font-size:15px;line-height:1.4}
+.vframe{width:100%;max-width:380px;height:95vh;background:#111;display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;overflow:hidden;border:1px solid #333;transition:background .8s ease}
+.sub{background:rgba(0,0,0,.78);backdrop-filter:blur(6px);padding:14px;margin:16px;border-radius:10px;text-align:center;font-size:15px;line-height:1.45;border:1px solid rgba(255,255,255,.1)}
 </style></head>
 <body>
 <header>
@@ -48,13 +46,13 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
 </div></div>
 
 <div class="player" id="p"><div class="vframe" id="vf">
-  <div style="display:flex;justify-content:space-between;gap:5px;padding:10px;background:rgba(0,0,0,.7)">
+  <div style="display:flex;justify-content:space-between;gap:5px;padding:10px;background:rgba(0,0,0,.6)">
     <button onclick="p.style.display='none';if(aud)aud.pause()" style="color:#fff;background:#333;border:0;padding:6px 12px;border-radius:6px">✕</button>
     <select id="al" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">🔊 TR</option><option value="en">🔊 EN</option><option value="es">🔊 ES</option><option value="de">🔊 DE</option><option value="ar">🔊 AR</option></select>
     <select id="sl" onchange="play()" style="margin:0;padding:6px;font-size:12px"><option value="tr">💬 TR</option><option value="en">💬 EN</option><option value="es">💬 ES</option><option value="de">💬 DE</option><option value="ar">💬 AR</option></select>
   </div>
   <div class="sub" id="sb">...</div>
-  <div style="padding:10px;background:#000;display:flex;justify-content:space-between;align-items:center">
+  <div style="padding:10px;background:rgba(0,0,0,.85);display:flex;justify-content:space-between;align-items:center">
     <span id="ep" style="font-size:12px">Bölüm 1/50</span>
     <button class="btn" onclick="nextEp()">Sonraki ⏭</button>
   </div>
@@ -63,11 +61,16 @@ input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #33
 <script>
 const VOICES={F:"21m00Tcm4TlvDq8ikWAM",M:"pNInz6obpgDQGcFmaJgB"};
 let sc=[],idx=0,epNum=1,topic="",aud=null,activeEKey="",saved=JSON.parse(localStorage.getItem("dw_lib")||"[]");
-const imgs=["https://unsplash.com","https://unsplash.com","https://unsplash.com","https://unsplash.com"];
+const scenesBg=[
+  "radial-gradient(circle at 30% 20%, #6b1126, #1a0b2e 60%, #09090d)",
+  "radial-gradient(circle at 70% 30%, #10375c, #1b1138 60%, #09090d)",
+  "radial-gradient(circle at 50% 20%, #4a1c40, #161b33 60%, #09090d)",
+  "radial-gradient(circle at 20% 40%, #5c2a10, #1f0e24 60%, #09090d)"
+];
 
 function renderLib(){
-  list.innerHTML=`<div class="card" style="background-image:url('${imgs.at(1)}')" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#aaa">Demo</span></div>`+
-  saved.map((item,i)=>`<div class="card" style="background-image:url('${imgs.at(i%imgs.length)}')" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#aaa">Bölüm ${item.ep}</span></div>`).join("");
+  list.innerHTML=`<div class="card" style="background:${scenesBg.at(0)}" onclick="demo()"><b>Yasak Sözleşme</b><span style="font-size:11px;color:#ccc;margin-top:4px">50 Bölüm • Demo</span></div>`+
+  saved.map((item,i)=>`<div class="card" style="background:${scenesBg.at((i+1)%scenesBg.length)}" onclick="openSaved(${i})"><b>${item.title}</b><span style="font-size:11px;color:#ccc;margin-top:4px">Bölüm ${item.ep}</span></div>`).join("");
 }
 renderLib();
 
@@ -123,7 +126,7 @@ async function gen(isNext=false){
 
 async function play(){
   const s=sc.at(idx);if(!s)return;
-  vf.style.backgroundImage=`url('${imgs.at((idx+epNum)%imgs.length)}')`;
+  vf.style.background=scenesBg.at((idx+epNum)%scenesBg.length);
   sb.innerText=s[sl.value]||s.tr;ep.innerText=`Bölüm ${epNum}/50 • Sahne ${idx+1}/${sc.length}`;
   if(aud)aud.pause();
   if(!activeEKey)return;
